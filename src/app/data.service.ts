@@ -12,8 +12,10 @@ export class DataService {
   });
 
   loading = false;
-  // pagination: any[] = [];
+  pagination: any[] = [];
+  todos: any[] = [];
   paginationNum: number;
+
 
   getLoading() {
     return this.loading;
@@ -24,6 +26,7 @@ export class DataService {
   getTodos() {
     this.loading = true;
     return this.http.get('https://jsonbin.org/me/todomvc', this.requestOptions).map(res => {
+      console.log(res.json());
       return res.json();
     }).finally(() => this.loading = false)
       .catch(error => {
